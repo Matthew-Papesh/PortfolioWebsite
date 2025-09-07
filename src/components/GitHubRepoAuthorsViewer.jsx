@@ -1,0 +1,71 @@
+// GitHubRepoAuthorsViewer.jsx
+import { useState, useEffect } from "react";
+
+export default function GitHubRepoAuthorsViewer({ owner, repo }) {
+    const [authors, setAuthors] = useState([]);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        const fetchContributors = async () => {
+            try {
+                // wait and query contributors
+                const contribRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contributors`);
+                if(!contribRes.ok) throw new Error(`Failed: ${contribRes.status}`); // handle err for failed query
+
+                const contribData = await contribRes.json(); // format contributor data to json
+                const userLogins = contribData.map(user => user.login); 
+
+                // query details on each user
+                const userData = await Promise.all(
+                    userLogins.map(async login => {
+                        try {
+                            // wait and query a user account info
+                            const userRes = await fetch(`https://api.github.com/users/${login}`);
+                            if(!userRes) throw new Error(`Failed: ${userRes.status}`); // handling err for failed query
+                            const userAccountData = await userRes.json(); // format user account info to json
+                            return {
+                                name: userAccountData.name || login,
+                                login: login,
+                                avatarUrl: userAccountData.avatar_url
+                            };
+                        }
+                        catch(e) {
+                            console.error(`Error fetching user ${login}:`, e);
+                            return { name: login, avatarUrl: null }; // fallback
+                        }
+                    })
+                );
+                
+                setAuthors(userData.filter(Boolean)); // remove nulls
+                console.log("Contributors:", userData);
+            }
+            catch(e) {
+                setError("Error fetching contributors");
+                console.error(e);
+            }
+        };
+
+        fetchContributors();
+    }, [owner, repo]);
+
+
+    return (
+        <div>
+          <h3>Authors:</h3>
+          <ul style={{ display: "flex", gap: "20px", listStyle: "none", padding: 0 }}>
+            {authors.map((author) => (
+              <li key={author.login} style={{ textAlign: "center" }}>
+                <img
+                  src={author.avatarUrl}
+                  alt={author.login}
+                  width="30"
+                  style={{ borderRadius: "50%" }}
+                />
+                <p style={{ fontWeight: "bold", margin: "4px 0 0" }}>{author.name}</p>
+                <span style={{ fontSize: "0.8em", color: "#555" }}>({author.login})</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+}
