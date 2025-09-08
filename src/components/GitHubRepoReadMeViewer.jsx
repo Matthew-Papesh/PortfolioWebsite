@@ -93,7 +93,7 @@ export default function GitHubRepoReadMeViewer({ owner, repo, onHeadings }) {
                 <div
                   style={{
                     position: "sticky",
-                    top: "1dvh",
+                    top: "10dvh",
                     backgroundColor: "var(--accent-color)",
                     padding: "0.75rem 1.5dvw",
                     display: "flex",
@@ -115,8 +115,11 @@ export default function GitHubRepoReadMeViewer({ owner, repo, onHeadings }) {
                         flex: "0 0 auto",
                         textDecoration: "none",
                         color: "var(--highlight-text-color)",
-                        padding: "0.5rem 1rem",
-                        marginRight: "0.5rem",
+                        padding: "0.5rem .5rem",
+                        marginLeft: "0.25rem",
+                        marginRight: "0.25rem",
+                        marginTop: "0",
+                        marginBottom: "0",
                         borderRadius: "999px", // pill shape
                         backgroundColor: "var(--secondary-color)", 
                         boxShadow: "0 8px 100px rgba(0,0,0,0.1)",

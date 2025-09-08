@@ -3,7 +3,7 @@ a {
     position: relative;
     transition: all 0.5s;
     z-index: 2;
-    color: white; 
+    color: var(--secondary-color); 
     font: bold;
     margin: 2em;
   }
@@ -14,11 +14,13 @@ a {
     position: absolute;
     height: 50%;
     width: 0;
-    background-color: #A6A6A6;
+    background-color: var(--accent-color);
+    color: var(--secondary-color);
+    border-radius: 2em;
     transition: all 0.5s;
     z-index: -1;
   }
-  
+
   a::before {
     right: 0;
     top: 0;
@@ -32,4 +34,14 @@ a {
   a:hover::before,
   a:hover::after {
     width: 100%;
+  }
+
+  .navbar a {
+    text-decoration: none;
+    padding: 0 0.75rem;
+    border-right: 1px solid #ccc;
+  }
+  
+  .navbar a:last-child {
+    border-right: none;
   }

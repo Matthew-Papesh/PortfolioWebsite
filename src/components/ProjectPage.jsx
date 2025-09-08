@@ -8,8 +8,8 @@ export default function ProjectPage({ owner, repo }) {
     return (
         <div>
             <Navbar />
-            <div style={{ display: "inline-block"}}>
-                <section id="Authors" className="section">
+            <div style={{ display: "inline-block" }}>
+                <section id="Authors" className="section" style={{marginBottom: "2rem"}}>
                     <div style={{ 
                         display: "flex", 
                         backgroundColor: "#f9f9f9", 
@@ -23,7 +23,7 @@ export default function ProjectPage({ owner, repo }) {
                             <GitHubRepoAuthorsViewer owner={owner} repo={repo}/>
                         </div>
                     </div>
-                </section><section id="Documentation" style={{paddingTop: "0"}} className="section">
+                </section><section id="Documentation" style={{paddingTop: "5rem"}} className="section">
                     <GitHubRepoReadMeViewer owner={owner} repo={repo} />
                 </section>
             </div>

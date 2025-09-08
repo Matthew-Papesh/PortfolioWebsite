@@ -8,9 +8,10 @@ export default function Navbar() {
                 fontSize: "1.2em",
                 textAlign: "left",
                 backgroundColor: "var(--primary-color)", 
-                boxShadow: "0 100px 100px rgba(0,0,0,0.05)",
+                boxShadow: "100px 100px 100px rgba(0,0,0,0.05)",
                 position: "sticky",
-                padding: "1em", 
+                paddingBottom: "1em",
+                paddingTop: "1em", 
                 top: 0, left: 0,
                 width: "100dvw",
                 
@@ -20,6 +21,7 @@ export default function Navbar() {
             <a href="#about" style={nav_style}>About</a>
             <a href="#activity" style={nav_style}>Activity</a>
             <a href="#projects" style={nav_style}>Projects</a>
+            <a href="#resources" style={nav_style}>Resources</a>
             <a href="#contact" style={nav_style}>Contact</a>
         </nav>
     );

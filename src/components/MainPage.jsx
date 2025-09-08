@@ -5,7 +5,12 @@ export default function MainPage({  }) {
     return (
         <div>
             <Navbar />
-            <div style={{ display: "inline-block" }}>
+            <div style={{ 
+                    display: "inline-block", 
+                    backgroundColor: "var(--secondary-color)",
+                    width: "75dvw",
+                    boxShadow: "0 100px 100px rgba(0,0,0,0.05)"
+                }}>
                 <section id="home" className="section">
                     <div style={{textAlign: "left"}}>
                         <h2>Home</h2>
@@ -38,6 +43,9 @@ export default function MainPage({  }) {
                     </div>
                 </section>
             </div>
+            <footer style={{}}>
+                Copyright | WPI Robotics Prototyping Club 
+            </footer>
         </div>
     );
 }
