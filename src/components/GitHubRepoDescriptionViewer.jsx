@@ -30,6 +30,9 @@ export default function GitHubRepoDescriptionViewer({ owner, repo }) {
     if(error) return <p style={{ color: "red" }}>Error: {error}</p>;
 
     return (
-        <p>{description}</p>
+        <div>
+            <h2 style={{fontStyle: "italic", textAlign: "left", fontSize: "1.5rem"}}>At a Glance</h2>
+            <p style={{fontSize: "1.2rem"}}>{description}</p>
+        </div>
     );
 }
