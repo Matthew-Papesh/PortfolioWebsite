@@ -48,7 +48,7 @@ export default function GitHubRepoReadMeViewer({ owner, repo, onHeadings }) {
                         const id = slugify(text);
                         headersFound.push({ level, text, id });
                     }
-
+                    // set found headers from data
                     setHeadings(headersFound)
                     // set markdown to the formatted data
                     setMarkdown(data);
@@ -88,63 +88,100 @@ export default function GitHubRepoReadMeViewer({ owner, repo, onHeadings }) {
 
     return (
         <div>
-            {error && <p style={{ color: "red" }}>{error}</p>}{
-                headings.length > 0 && (
-                    <nav style={{ position: "sticky", top: 0, padding: "1rem", borderRight: "1px solid #ccc" }}>
-                        <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                            {headings.map(h => (
-                                <li key={h.id} style={{ marginLeft: (h.level - 1) * 12 }}>
-                                    <a href={`#${h.id}`} style={{ textDecoration: "none", color: "#0366d6" }}>
-                                        {h.text}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </nav>
-                )}
-
-            <ReactMarkdown
-            rehypePlugins={[rehypeRaw]}
-            components={{
-                h1: ({ node, ...props }) => <h1 id={slugify(flattenText(props.children))} {...props} />,
-                h2: ({ node, ...props }) => <h2 id={slugify(flattenText(props.children))} {...props} />,
-                h3: ({ node, ...props }) => <h3 id={slugify(flattenText(props.children))} {...props} />,
-
-                code({ node, inline, className, children, ...props }) {
-                const match = /language-(\w+)/.exec(className || "");
-                return !inline && match ? (
-                    <SyntaxHighlighter
-                        style={okaidia}
-                        language={match[1]}
-                        PreTag="div"
-                        customStyle={{
-                            borderRadius: "12px",
-                            padding: "1rem",
-                            fontSize: "0.9rem",
-                            margin: "1rem 0",
-                        }}
-                        {...props}
+            {error && <p style={{ color: "red" }}>{error}</p>}
+            {headings.length > 0 && (
+                <div
+                  style={{
+                    position: "sticky",
+                    top: "1dvh",
+                    backgroundColor: "#e77489",//"#da2a4a",
+                    padding: "0.75rem 1.5dvw",
+                    display: "flex",
+                    overflowX: "auto",
+                    whiteSpace: "nowrap",
+                    borderRadius: "2em",
+                    zIndex: 10,
+                    boxShadow: "0 2px 4px rgba(0,0,0,0.05)",
+                    scrollbarWidth: "none",
+                    width: "48dvw",
+                    marginBottom: "1em"
+                  }}
+                >
+                  {headings.map(h => (
+                    <a
+                      key={h.id}
+                      href={`#${h.id}`}
+                      style={{
+                        flex: "0 0 auto",
+                        textDecoration: "none",
+                        color: "#0366d6",
+                        padding: "0.5rem 1rem",
+                        marginRight: "0.5rem",
+                        borderRadius: "999px", // pill shape
+                        backgroundColor: "#ffffff", // pills are white on warm panel
+                        boxShadow: "0 8px 100px rgba(0,0,0,0.1)",
+                        transition: "background-color 0.2s",
+                      }}
                     >
-                    {String(children).replace(/\n$/, "")}
-                    </SyntaxHighlighter>
-                ) : (
-                    <code
-                        style={{
-                            backgroundColor: "#f0f0f0",
-                            padding: "2px 6px",
-                            borderRadius: "4px",
-                            color: "steelblue"
-                        }}
-                        className={className}
-                        {...props}
-                    >
-                    {children}
-                    </code>
-                );
-            },
-            }}
+                      {h.text}
+                    </a>
+                  ))}
+                </div>
+            )}
 
-            >{markdown}</ReactMarkdown>
+            <div style={{ 
+                    backgroundColor: "#f9f9f9", 
+                    borderRadius: "1em", 
+                    textAlign: "left", 
+                    paddingLeft: "3dvw",
+                    paddingRight: "3dvw",
+                    paddingTop: "1px", 
+                    width: "45dvw",
+                    boxShadow: "0 8px 100px rgba(0,0,0,0.1)"
+                }}>
+                <ReactMarkdown
+                    rehypePlugins={[rehypeRaw]}
+                    components={{
+                        h1: ({ node, ...props }) => <h1 id={slugify(flattenText(props.children))} {...props} />,
+                        h2: ({ node, ...props }) => <h2 id={slugify(flattenText(props.children))} {...props} />,
+                        h3: ({ node, ...props }) => <h3 id={slugify(flattenText(props.children))} {...props} />,
+
+                        code({ node, inline, className, children, ...props }) {
+                        const match = /language-(\w+)/.exec(className || "");
+                        return !inline && match ? (
+                            <SyntaxHighlighter
+                                style={okaidia}
+                                language={match[1]}
+                                PreTag="div"
+                                customStyle={{
+                                    borderRadius: "12px",
+                                    padding: "1rem",
+                                    fontSize: "0.9rem",
+                                    margin: "1rem 0",
+                                }}
+                                {...props}
+                            >
+                            {String(children).replace(/\n$/, "")}
+                            </SyntaxHighlighter>
+                        ) : (
+                            <code
+                                style={{
+                                    backgroundColor: "#f0f0f0",
+                                    padding: "2px 6px",
+                                    borderRadius: "4px",
+                                    color: "steelblue"
+                                }}
+                                className={className}
+                                {...props}
+                            >
+                            {children}
+                            </code>
+                        );
+                    },
+                    }}
+
+                >{markdown}</ReactMarkdown>
+            </div>
         </div>
     );
 }

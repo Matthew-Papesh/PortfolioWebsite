@@ -52,14 +52,13 @@ export default function GitHubRepoAuthorsViewer({ owner, repo }) {
     return (
         <div>
           <h3>Authors:</h3>
-          <ul style={{ display: "flex", gap: "20px", listStyle: "none", padding: 0 }}>
+          <ul style={{ display: "flex", gap: "1em", listStyle: "none", overflowX: "auto"}}>
             {authors.map((author) => (
               <li key={author.login} style={{ textAlign: "center" }}>
                 <img
                   src={author.avatarUrl}
                   alt={author.login}
-                  width="30"
-                  style={{ borderRadius: "50%" }}
+                  style={{ borderRadius: "50%", width: "5em" }}
                 />
                 <p style={{ fontWeight: "bold", margin: "4px 0 0" }}>{author.name}</p>
                 <span style={{ fontSize: "0.8em", color: "#555" }}>({author.login})</span>
