@@ -61,7 +61,7 @@ export default function GitHubRepoAuthorsViewer({ owner, repo }) {
                   style={{ borderRadius: "50%", width: "5em" }}
                 />
                 <p style={{ fontWeight: "bold", margin: "4px 0 0" }}>{author.name}</p>
-                <span style={{ fontSize: "0.8em", color: "#555" }}>({author.login})</span>
+                <span style={{ fontSize: "0.8em", color: "var(--caption-text)" }}>({author.login})</span>
               </li>
             ))}
           </ul>

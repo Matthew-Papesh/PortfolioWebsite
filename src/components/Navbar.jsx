@@ -1,18 +1,26 @@
+import './../App.css'
+import nav_style from "./Navbar.module.css"
+
 export default function Navbar() {
     return (
         <nav 
             style={{
-                backgroundColor: "#da2a4a", 
+                fontSize: "1.2em",
+                textAlign: "left",
+                backgroundColor: "var(--primary-color)", 
+                boxShadow: "0 100px 100px rgba(0,0,0,0.05)",
+                position: "sticky",
                 padding: "1em", 
                 top: 0, left: 0,
-                width: "100dvw"
+                width: "100dvw",
+                
             }}
         >
-            <a href="#home" style={{margin: "0 10px", color: "white", font: "bold"}}>Home</a>
-            <a href="#about" style={{margin: "0 10px", color: "white", font: "bold"}}>About</a>
-            <a href="#activity" style={{margin: "0 10px", color: "white", font: "bold"}}>Activity</a>
-            <a href="#projects" style={{margin: "0 10px", color: "white", font: "bold"}}>Projects</a>
-            <a href="#contact" style={{margin: "0 10px", color: "white", font: "bold"}}>Contact</a>
+            <a href="#home" style={nav_style}>Home</a>
+            <a href="#about" style={nav_style}>About</a>
+            <a href="#activity" style={nav_style}>Activity</a>
+            <a href="#projects" style={nav_style}>Projects</a>
+            <a href="#contact" style={nav_style}>Contact</a>
         </nav>
     );
 }

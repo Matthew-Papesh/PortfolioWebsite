@@ -1,7 +1,14 @@
-#root > div {
+#root {
     margin: 0 auto;
     padding: 0rem;
     text-align: center;
+    --primary-color: #da2a4a;
+    --secondary-color: #f9f9f9;
+    --background-color: #f4e7db;
+    --accent-color: #e77489;
+    --highlight-text-color: rgb(3, 102, 214);
+    --text-color: #1f1f1f;
+    --caption-text: #555;
 }
 
 .logo {
