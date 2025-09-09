@@ -101,7 +101,7 @@ export default function GitHubRepoReadMeViewer({ owner, repo, onHeadings }) {
                     whiteSpace: "nowrap",
                     borderRadius: "2em",
                     zIndex: 10,
-                    boxShadow: "0 2px 4px rgba(0,0,0,0.05)",
+                    /*boxShadow: "0 2px 4px rgba(0,0,0,0.05)",*/
                     scrollbarWidth: "none",
                     width: "48dvw",
                     marginBottom: "1em"
@@ -139,8 +139,8 @@ export default function GitHubRepoReadMeViewer({ owner, repo, onHeadings }) {
                     paddingLeft: "3dvw",
                     paddingRight: "3dvw",
                     paddingTop: "1px", 
-                    width: "45dvw",
-                    boxShadow: "0 8px 100px rgba(0,0,0,0.1)"
+                    width: "70dvw",
+                    /*boxShadow: "0 8px 100px rgba(0,0,0,0.1)"*/
                 }}>
                 <ReactMarkdown
                     rehypePlugins={[rehypeRaw]}

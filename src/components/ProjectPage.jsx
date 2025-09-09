@@ -15,7 +15,7 @@ export default function ProjectPage({ owner, repo }) {
                         backgroundColor: "#f9f9f9", 
                         padding: "1em", 
                         borderRadius: "1em",
-                        boxShadow: "0 8px 100px rgba(0,0,0,0.1)"
+                        /*boxShadow: "0 8px 100px rgba(0,0,0,0.1)"*/
                     }}>
                         <div style={{ width: "25dvw" }}>
                             <GitHubRepoDescriptionViewer owner={owner} repo={repo} />
